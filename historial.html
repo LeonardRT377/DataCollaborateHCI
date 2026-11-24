@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historial de Visualización — DataColaborathe UPC</title>
+  <!-- Tipografía Oficial: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Iconografía Oficial: Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <!-- Hoja de Estilos Global -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- HEADER GLOBAL COMÚN (HU-01, HU-02) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <a href="index.html" class="brand-logo" aria-label="DataColaborathe UPC - Ir al Inicio">
+          <span>DataCollaborate</span>
+          <span class="brand-upc">UPC</span>
+        </a>
+      </div>
+
+      <nav id="primary-navigation" class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-tab active" aria-current="page">INICIO</a>
+        <a href="comunidad.html" class="nav-tab">COMUNIDAD</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="karma-pill" aria-live="polite">
+          <span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span>
+          <span><strong id="global-karma-counter">340</strong> Karma</span>
+        </div>
+
+        <div style="position: relative;">
+          <button type="button" id="notif-trigger-btn" class="icon-action-btn" aria-label="Ver notificaciones" aria-expanded="false" aria-controls="notif-dropdown">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+            <span id="notif-unread-dot" class="notification-badge" aria-hidden="true"></span>
+          </button>
+          <section id="notif-dropdown" class="dropdown-panel notifications-panel" aria-label="Panel de notificaciones">
+            <div class="dropdown-header">
+              <h2 class="dropdown-title">Notificaciones <span id="notif-count-pill" class="count-pill">2</span></h2>
+              <button type="button" id="mark-all-read-btn" class="text-action-btn">Marcar todas como leídas</button>
+            </div>
+            <ul class="notification-list">
+              <li class="notification-item unread" tabindex="0">
+                <span class="notif-icon karma" aria-hidden="true"><span class="material-symbols-outlined">history</span></span>
+                <div class="notif-content">
+                  <p>Tus métricas de estudio semanales han sido actualizadas.</p>
+                  <span class="notif-time">Hace 15 min</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <div style="position: relative;">
+          <button type="button" id="user-menu-btn" class="user-Menu-trigger" aria-label="Abrir menú de perfil" aria-expanded="false" aria-controls="user-dropdown">
+            <span class="user-avatar" aria-hidden="true">VC<span class="status-dot"></span></span>
+            <span class="user-meta">
+              <span class="user-name">Valeria C.</span>
+              <span class="user-handle">@valeria.upc</span>
+            </span>
+            <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="user-dropdown" class="dropdown-panel user-dropdown" role="menu">
+            <a href="perfil.html" class="user-dropdown-item" role="menuitem">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
+              <div>Mi Perfil</div>
+            </a>
+            <a href="guardados.html" class="user-dropdown-item" role="menuitem">
+              <span class="material-symbols-outlined" aria-hidden="true">bookmark</span>
+              <div>Guardados<small>Publicaciones guardadas</small></div>
+            </a>
+            <a href="historial.html" class="user-dropdown-item" role="menuitem" aria-current="page">
+              <span class="material-symbols-outlined" aria-hidden="true">history</span>
+              <div>Historial<small>Vistos recientemente</small></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL: HISTORIAL DE VISUALIZACIÓN Y HÁBITOS (HU-38, HU-39) -->
+  <main id="main-content" class="container" style="padding: 2rem 1.5rem 4rem;">
+
+    <!-- Migas de Pan -->
+    <div class="breadcrumb-bar">
+      <nav aria-label="Ruta de navegación">
+        <a href="index.html" class="text-action-btn">⌂ Inicio</a>
+        <span aria-hidden="true"> › </span>
+        <strong style="color: var(--text-main);" aria-current="page">Mi Historial</strong>
+      </nav>
+    </div>
+
+    <!-- Encabezado Principal -->
+    <div style="margin-bottom: 1.5rem;">
+      <h1 class="catalog-main-title" style="margin-bottom: 0.35rem;">Historial de Visualización</h1>
+      <p class="catalog-main-desc">
+        Revisa los documentos consultados, descargas realizadas, votos emitidos, compras en el armario y tu actividad reciente en la plataforma.
+      </p>
+    </div>
+
+    <!-- Buscador de Historial y Filtros Superiores -->
+    <div style="margin-bottom: 1.75rem;">
+      <div class="search-bar-wrapper" style="max-width: 100%; margin-bottom: 1rem; padding: 0.25rem 1rem;">
+        <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+        <label for="history-search-input" class="sr-only">Filtrar en mi historial</label>
+        <input
+          type="text"
+          id="history-search-input"
+          class="search-input"
+          placeholder="Filtrar en mi historial (ej. Algoritmos, Examen Parcial, BCNF, Marco)..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;" role="group" aria-label="Filtrar categoría de actividad">
+          <button type="button" class="frequent-chip history-tab-filter active" data-filter="ALL">
+            📖 Todo el historial (<span id="history-total-count">5</span>)
+          </button>
+          <button type="button" class="frequent-chip history-tab-filter" data-filter="VOTE">
+            👍 Materiales votados y Karma
+          </button>
+          <button type="button" class="frequent-chip history-tab-filter" data-filter="SHOP">
+            ✨ Compras del Armario
+          </button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <span class="repo-status-pill">Organización: Agrupado por fecha</span>
+          <button type="button" id="clear-all-history-btn" class="text-action-btn" style="color: var(--color-primary);">
+            Limpiar historial
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layout Principal: Hábitos de Estudio (Izquierda) + Línea de Tiempo (Derecha) -->
+    <div class="catalog-layout" style="grid-template-columns: 310px 1fr;">
+
+      <!-- Barra Lateral Izquierda: Hábitos de Estudio y Filtro por Curso (HU-39) -->
+      <aside style="display: flex; flex-direction: column; gap: 1.5rem;" aria-label="Métricas de hábitos de estudio y filtros">
+        
+        <section class="filters-sidebar" aria-labelledby="habits-heading">
+          <h2 id="habits-heading" style="font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; margin-bottom: 1rem;">
+            <span class="material-symbols-outlined" style="color: var(--color-primary);" aria-hidden="true">monitoring</span>
+            <span>Hábitos de Estudio</span>
+          </h2>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem;">
+            <div style="background: var(--bg-page); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.85rem;">
+              <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Tiempo en lectura</span>
+              <strong style="font-size: 1.35rem; font-weight: 800; color: var(--color-primary);">18.4 <small style="font-size: 0.8rem;">hrs</small></strong>
+              <span style="font-size: 0.68rem; color: var(--color-secondary); display: block; margin-top: 0.2rem;">↗ +2.1 hrs vs sem. pasada</span>
+            </div>
+
+            <div style="background: var(--bg-page); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.85rem;">
+              <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Consultados</span>
+              <strong id="habits-consulted-count" style="font-size: 1.35rem; font-weight: 800; color: var(--text-main);">64</strong>
+              <span style="font-size: 0.68rem; color: var(--text-muted); display: block; margin-top: 0.2rem;">En 21 asignaturas</span>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.6rem;">
+            <span>Cursos más explorados</span>
+            <span>% Tiempo</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.8rem;">
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                <strong>Algoritmos y Estructuras</strong>
+                <strong style="color: var(--color-primary);">45%</strong>
+              </div>
+              <div style="height: 6px; background: var(--bg-muted); border-radius: var(--radius-pill); overflow: hidden;">
+                <div style="width: 45%; height: 100%; background: var(--color-primary);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                <strong>Bases de Datos Avanzadas</strong>
+                <strong style="color: var(--color-primary);">30%</strong>
+              </div>
+              <div style="height: 6px; background: var(--bg-muted); border-radius: var(--radius-pill); overflow: hidden;">
+                <div style="width: 30%; height: 100%; background: var(--color-primary);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                <strong>Sistemas Operativos</strong>
+                <strong style="color: var(--color-primary);">25%</strong>
+              </div>
+              <div style="height: 6px; background: var(--bg-muted); border-radius: var(--radius-pill); overflow: hidden;">
+                <div style="width: 25%; height: 100%; background: var(--color-primary);"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filtrar por Curso en el Historial -->
+        <section class="filters-sidebar" aria-labelledby="history-course-filter-title">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem;">
+            <h2 id="history-course-filter-title" style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase;">
+              Filtrar por Curso
+            </h2>
+            <button type="button" id="reset-history-courses-btn" class="text-action-btn">Todos</button>
+          </div>
+          <div class="checkbox-list">
+            <label class="checkbox-label">
+              <span><input type="checkbox" class="history-course-cb" value="CC204" checked /> Algoritmos y Estructuras</span>
+              <span class="facet-count">18</span>
+            </label>
+            <label class="checkbox-label">
+              <span><input type="checkbox" class="history-course-cb" value="CC302" checked /> Bases de Datos Avanzadas</span>
+              <span class="facet-count">14</span>
+            </label>
+            <label class="checkbox-label">
+              <span><input type="checkbox" class="history-course-cb" value="CC215" checked /> Sistemas Operativos</span>
+              <span class="facet-count">9</span>
+            </label>
+            <label class="checkbox-label">
+              <span><input type="checkbox" class="history-course-cb" value="MA263" checked /> Cálculo Multivariable / II</span>
+              <span class="facet-count">7</span>
+            </label>
+            <label class="checkbox-label">
+              <span><input type="checkbox" class="history-course-cb" value="PERFIL" checked /> Actividad de Perfil y Karma</span>
+              <span class="facet-count">★</span>
+            </label>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- Área Principal: Línea de Tiempo Cronológica (HU-38) -->
+      <div class="catalog-main-area">
+        <div id="history-timeline-container" style="display: flex; flex-direction: column; gap: 1.75rem;" aria-live="polite">
+          <!-- Renderizado dinámico agrupado por fecha (HOY, AYER, ESTA SEMANA) -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <strong>DataCollaborate <span style="color: var(--color-primary);">UPC</span></strong>
+      <div class="footer-links">
+        <a href="#integridad">Normas de Integridad Académica</a>
+        <a href="#licencias">Licencias Creative Commons</a>
+        <a href="#soporte">Soporte LTI</a>
+      </div>
+      <span>© 2026 Red Universitaria de Recursos Abiertos.</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

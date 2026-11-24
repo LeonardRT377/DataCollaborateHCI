@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor de Publicación Avanzada — DataColaborathe UPC</title>
+  <!-- Tipografía Oficial: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Iconografía Oficial: Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <!-- Hoja de Estilos Global -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Enlace de accesibilidad para saltar al contenido principal (WCAG) -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- HEADER GLOBAL COMÚN (HU-01, HU-02) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <a href="index.html" class="brand-logo" aria-label="DataColaborathe UPC - Ir al Inicio">
+          <span>DataCollaborate</span>
+          <span class="brand-upc">UPC</span>
+        </a>
+      </div>
+
+      <nav id="primary-navigation" class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-tab active" aria-current="page">INICIO</a>
+        <a href="comunidad.html" class="nav-tab">COMUNIDAD</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="karma-pill" aria-live="polite" title="Puntos de Karma disponibles">
+          <span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span>
+          <span><strong id="global-karma-counter">340</strong> Karma</span>
+        </div>
+
+        <!-- Campana de Notificaciones (HU-02) -->
+        <div style="position: relative;">
+          <button type="button" id="notif-trigger-btn" class="icon-action-btn" aria-label="Ver notificaciones" aria-expanded="false" aria-controls="notif-dropdown">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+            <span id="notif-unread-dot" class="notification-badge" aria-hidden="true"></span>
+          </button>
+          <section id="notif-dropdown" class="dropdown-panel notifications-panel" aria-label="Panel de notificaciones">
+            <div class="dropdown-header">
+              <h2 class="dropdown-title">Notificaciones <span id="notif-count-pill" class="count-pill">2</span></h2>
+              <button type="button" id="mark-all-read-btn" class="text-action-btn">Marcar todas como leídas</button>
+            </div>
+            <ul class="notification-list">
+              <li class="notification-item unread" tabindex="0">
+                <span class="notif-icon karma" aria-hidden="true"><span class="material-symbols-outlined">upload_file</span></span>
+                <div class="notif-content">
+                  <p>Cada recurso validado que publiques te otorga <strong>+10 Karma</strong>.</p>
+                  <span class="notif-time">Ahora</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Menú de Usuario (HU-01) -->
+        <div style="position: relative;">
+          <button type="button" id="user-menu-btn" class="user-Menu-trigger" aria-label="Abrir menú de perfil de Valeria C." aria-expanded="false" aria-controls="user-dropdown">
+            <span class="user-avatar" aria-hidden="true">VC<span class="status-dot"></span></span>
+            <span class="user-meta">
+              <span class="user-name">Valeria C.</span>
+              <span class="user-handle">@valeria.upc</span>
+            </span>
+            <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="user-dropdown" class="dropdown-panel user-dropdown" role="menu">
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Mi Perfil">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
+              <div>Mi Perfil</div>
+            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Guardados">
+              <span class="material-symbols-outlined" aria-hidden="true">bookmark</span>
+              <div>Guardados<small>Publicaciones guardadas</small></div>
+            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Historial">
+              <span class="material-symbols-outlined" aria-hidden="true">history</span>
+              <div>Historial<small>Vistos recientemente</small></div>
+            </button>
+            <div class="user-dropdown-divider" role="separator"></div>
+            <button type="button" class="user-dropdown-item logout" role="menuitem" data-menu-action="Cerrar sesión">
+              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+              <div>Cerrar sesión</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL: EDITOR DE PUBLICACIÓN AVANZADA (HU-31 a HU-34) -->
+  <main id="main-content" class="container" style="padding: 2rem 1.5rem 4rem;">
+
+    <!-- Migas de Pan -->
+    <div class="breadcrumb-bar">
+      <nav aria-label="Ruta de navegación">
+        <a href="index.html" class="text-action-btn">Inicio</a>
+        <span aria-hidden="true"> / </span>
+        <strong style="color: var(--text-main);" aria-current="page">Editor de Publicación Avanzada</strong>
+      </nav>
+    </div>
+
+    <h1 class="catalog-main-title" style="margin-bottom: 1.75rem;">Editor de Publicación Avanzada</h1>
+
+    <form id="advanced-upload-form" novalidate>
+      <!-- Layout de 2 Columnas: Formulario Central (Izquierda) + Estado del Aporte (Derecha) -->
+      <div class="catalog-layout" style="grid-template-columns: 1fr 340px; align-items: start;">
+
+        <!-- COLUMNA IZQUIERDA: SECCIONES 01, 02 Y 03 -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+          <!-- 01. INFORMACIÓN ESENCIAL DEL RECURSO (HU-31) -->
+          <section class="catalog-course-card" aria-labelledby="step-01-heading">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
+              <div style="display: flex; align-items: center; gap: 0.65rem;">
+                <span class="chip chip-youtube" style="font-weight: 800; padding: 0.3rem 0.6rem;">01</span>
+                <h2 id="step-01-heading" style="font-size: 1.05rem; font-weight: 800;">Información Esencial del Recurso</h2>
+              </div>
+              <span style="font-size: 0.72rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.04em;">CAMPOS OBLIGATORIOS *</span>
+            </div>
+
+            <!-- Título del Aporte Académico (HU-31 CA01) -->
+            <div style="margin-bottom: 1.15rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+                <label for="adv-title-input" style="font-size: 0.76rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase;">
+                  Título del Aporte Académico <span style="color: var(--color-primary);">*</span>
+                </label>
+                <span id="adv-title-char-count" style="font-size: 0.74rem; color: var(--text-muted);">52 / 120</span>
+              </div>
+              <input
+                type="text"
+                id="adv-title-input"
+                maxlength="120"
+                required
+                value="Solucionario Detallado PC3 2024–1 – MA263 Cálculo II"
+                placeholder="Ej. Solucionario Detallado PC3 2024-1 - MA263 Cálculo II"
+                style="width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-page); font-weight: 700; font-size: 0.95rem;"
+              />
+            </div>
+
+            <!-- Selección de Curso Oficial (HU-31 CA02) -->
+            <div style="margin-bottom: 1.15rem;">
+              <label for="adv-course-select" style="display: block; font-size: 0.76rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.4rem;">
+                Curso Oficial <span style="color: var(--color-primary);">*</span>
+              </label>
+              <select
+                id="adv-course-select"
+                required
+                class="sort-select"
+                style="width: 100%; max-width: 340px; padding: 0.7rem 0.9rem; background: var(--bg-page); font-size: 0.9rem;"
+              >
+                <option value="MA263">MA263 · Cálculo II (Oficial)</option>
+                <option value="CC204">CC204 · Algoritmos y Estructuras de Datos</option>
+                <option value="CC302">CC302 · Bases de Datos Avanzadas</option>
+                <option value="CC215">CC215 · Sistemas Operativos</option>
+                <option value="FN22">FN22 · Finanzas Corporativas I</option>
+                <option value="MA145">MA145 · Física II</option>
+              </select>
+            </div>
+
+            <!-- Temas Clave / Etiquetas Interactivas (HU-31 CA03) -->
+            <div>
+              <label for="adv-tag-input" style="display: block; font-size: 0.76rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.4rem;">
+                Temas Clave / Etiquetas (Presiona Enter o coma para crear etiqueta)
+              </label>
+              <div
+                style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.65rem 0.85rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-page);"
+              >
+                <div id="adv-tags-list" style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem;" aria-live="polite">
+                  <!-- Chips renderizados desde main.js -->
+                </div>
+                <input
+                  type="text"
+                  id="adv-tag-input"
+                  placeholder="+ Escribir tema..."
+                  style="border: none; background: transparent; font-size: 0.84rem; min-width: 130px; flex: 1; padding: 0.25rem;"
+                />
+                <button type="button" id="adv-add-tag-btn" class="text-action-btn" style="font-weight: 800;">
+                  + Añadir tag
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 02. ENLACES, DOCUMENTOS E IMÁGENES (HU-32) -->
+          <section class="catalog-course-card" aria-labelledby="step-02-heading">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+              <div style="display: flex; align-items: center; gap: 0.65rem;">
+                <span class="chip chip-youtube" style="font-weight: 800; padding: 0.3rem 0.6rem;">02</span>
+                <div>
+                  <h2 id="step-02-heading" style="font-size: 1.05rem; font-weight: 800;">Enlaces, Documentos e Imágenes</h2>
+                  <p style="font-size: 0.78rem; color: var(--text-muted);">Recursos complementarios y capturas de apuntes</p>
+                </div>
+              </div>
+              <span class="repo-status-pill">Enlaces, documentos o capturas</span>
+            </div>
+
+            <!-- Botonera Rápida de Acciones de Adjuntos -->
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
+              <button type="button" id="add-web-link-row-btn" class="frequent-chip active" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+                <span class="material-symbols-outlined" style="font-size: 1rem;" aria-hidden="true">link</span>
+                <span>+ Añadir Enlace Web</span>
+              </button>
+              <label for="adv-doc-file-input" class="frequent-chip" style="cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;">
+                <span class="material-symbols-outlined" style="font-size: 1rem;" aria-hidden="true">description</span>
+                <span>+ Subir Documento</span>
+              </label>
+              <label for="adv-img-file-input" class="frequent-chip" style="cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;">
+                <span class="material-symbols-outlined" style="font-size: 1rem;" aria-hidden="true">image</span>
+                <span>+ Subir Imagen</span>
+              </label>
+            </div>
+
+            <!-- Contenedor de Enlaces Directos (Google Drive, YouTube, GeoGebra - HU-32 CA01) -->
+            <div id="adv-links-container" style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem;">
+              <div class="adv-link-row" style="padding: 0.9rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-page);">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.45rem;">
+                  <label for="adv-url-input-1" style="font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; gap: 0.4rem;">
+                    <span class="chip chip-drive" style="font-size: 0.68rem;">GD</span>
+                    <span>Enlace Adjunto (Drive, YouTube, GeoGebra)</span>
+                  </label>
+                </div>
+                <input
+                  type="url"
+                  id="adv-url-input-1"
+                  class="adv-url-input"
+                  value="https://drive.google.com/drive/folders/1Z9-UPC-Calculo2-Integrales-NotasResueltas"
+                  placeholder="https://drive.google.com/... o https://youtube.com/..."
+                  style="width: 100%; padding: 0.6rem 0.85rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-surface); font-family: monospace; font-size: 0.82rem;"
+                />
+              </div>
+            </div>
+
+            <!-- Zona de Carga de Documento PDF/Word (HU-32 CA02, CA03) -->
+            <div style="padding: 0.9rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-page); margin-bottom: 1rem;">
+              <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.45rem;">
+                <span class="chip chip-youtube" style="font-size: 0.68rem;">PDF</span>
+                <strong style="font-size: 0.8rem;">Documento Adjunto (PDF / Word / Excel)</strong>
+              </div>
+              <label
+                for="adv-doc-file-input"
+                id="adv-doc-dropzone"
+                style="display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 0.9rem; border: 1px dashed var(--border-color); border-radius: 6px; background: var(--bg-surface); cursor: pointer; font-size: 0.82rem; color: var(--text-muted);"
+              >
+                <span id="adv-doc-status-text">📄 Ningún archivo seleccionado (Haz clic o arrastra tu PDF aquí)</span>
+                <span class="text-action-btn">Examinar</span>
+              </label>
+              <input type="file" id="adv-doc-file-input" accept=".pdf,.doc,.docx,.xlsx,.zip" class="sr-only" />
+              <div id="adv-doc-preview-box" style="display: none; margin-top: 0.65rem; padding: 0.6rem 0.85rem; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; align-items: center; justify-content: space-between;">
+                <div style="font-size: 0.8rem;">
+                  <strong id="adv-doc-name">archivo.pdf</strong>
+                  <span id="adv-doc-size" style="color: var(--text-muted); margin-left: 0.5rem;">0 KB</span>
+                </div>
+                <button type="button" id="adv-remove-doc-btn" class="text-action-btn" style="color: var(--color-primary);" aria-label="Eliminar documento cargado">
+                  ✕ Eliminar
+                </button>
+              </div>
+            </div>
+
+            <!-- Zona de Arrastrar y Soltar Imagen de Apuntes con Miniatura Previa (HU-32 CA02, CA03) -->
+            <div style="padding: 0.9rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-page);">
+              <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.45rem;">
+                <span class="chip chip-youtube" style="font-size: 0.68rem;">IMG</span>
+                <strong style="font-size: 0.8rem;">Imagen Adjunta (Arrastrar y Soltar fotos de apuntes PNG/JPG)</strong>
+              </div>
+              <label
+                for="adv-img-file-input"
+                id="adv-img-dropzone"
+                style="display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 0.9rem; border: 2px dashed var(--border-color); border-radius: 6px; background: var(--bg-surface); cursor: pointer; font-size: 0.82rem; color: var(--text-muted);"
+              >
+                <span id="adv-img-status-text">🖼️ Ninguna imagen seleccionada (Arrastra aquí tus fotos de cuaderno o haz clic)</span>
+                <span class="text-action-btn">Subir imagen</span>
+              </label>
+              <input type="file" id="adv-img-file-input" accept="image/png,image/jpeg,image/webp" class="sr-only" />
+
+              <!-- Miniatura Previa con Peso y Botón Eliminar (HU-32 CA03) -->
+              <div id="adv-img-preview-box" style="display: none; margin-top: 0.75rem; padding: 0.75rem; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; align-items: center; justify-content: space-between; gap: 1rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <img id="adv-img-thumbnail" src="" alt="Vista previa en miniatura del apunte cargado" style="width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color);" />
+                  <div style="font-size: 0.8rem;">
+                    <strong id="adv-img-name" style="display: block;">apuntes_pc2.jpg</strong>
+                    <span id="adv-img-size" style="color: var(--color-secondary); font-weight: 700;">1 archivo cargado</span>
+                  </div>
+                </div>
+                <button type="button" id="adv-remove-img-btn" class="bookmark-btn" aria-label="Eliminar imagen cargada" title="Eliminar imagen">
+                  <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 03. DESCRIPCIÓN DE LA PUBLICACIÓN - EDITOR WYSIWYG (HU-33) -->
+          <section class="catalog-course-card" aria-labelledby="step-03-heading">
+            <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 1rem;">
+              <span class="chip chip-youtube" style="font-weight: 800; padding: 0.3rem 0.6rem;">03</span>
+              <h2 id="step-03-heading" style="font-size: 1.05rem; font-weight: 800;">Descripción de la publicación</h2>
+            </div>
+
+            <!-- Barra de Herramientas de Texto Enriquecido (HU-33 CA01) -->
+            <div
+              style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; padding: 0.6rem 0.75rem; background: var(--bg-muted); border: 1px solid var(--border-color); border-bottom: none; border-radius: var(--radius-sm) var(--radius-sm) 0 0;"
+              role="toolbar"
+              aria-label="Barra de herramientas de formato de descripción"
+            >
+              <button type="button" class="page-btn wysiwyg-cmd-btn" data-cmd="bold" style="height: 30px; min-width: 30px;" title="Negrita"><strong>B</strong></button>
+              <button type="button" class="page-btn wysiwyg-cmd-btn" data-cmd="italic" style="height: 30px; min-width: 30px;" title="Cursiva"><em>I</em></button>
+              <button type="button" class="page-btn wysiwyg-cmd-btn" data-cmd="underline" style="height: 30px; min-width: 30px;" title="Subrayado"><u>U</u></button>
+              <button type="button" class="page-btn wysiwyg-cmd-btn" data-cmd="formatBlock" data-val="H3" style="height: 30px; padding: 0 0.5rem;" title="Título de sección">H1</button>
+              <button type="button" class="page-btn wysiwyg-cmd-btn active" data-cmd="formatBlock" data-val="H4" style="height: 30px; padding: 0 0.5rem;" title="Subtítulo">H2</button>
+              <button type="button" class="page-btn wysiwyg-cmd-btn" data-cmd="insertUnorderedList" style="height: 30px; padding: 0 0.5rem;" title="Lista con viñetas">• Lista</button>
+              <button type="button" class="page-btn wysiwyg-cmd-btn" data-cmd="insertOrderedList" style="height: 30px; padding: 0 0.5rem;" title="Lista numerada">1. Lista</button>
+              <button type="button" id="wysiwyg-latex-btn" class="frequent-chip" style="padding: 0.25rem 0.65rem; font-size: 0.76rem; background: var(--color-primary-light); color: var(--color-primary); border-color: var(--color-primary);">
+                ∫ LaTeX
+              </button>
+            </div>
+
+            <!-- Área Editable WYSIWYG en Tiempo Real (HU-33 CA02) -->
+            <div
+              id="adv-wysiwyg-editor"
+              contenteditable="true"
+              role="textbox"
+              aria-multiline="true"
+              aria-label="Editor de descripción de la publicación"
+              style="min-height: 160px; padding: 1.15rem; border: 1px solid var(--border-color); border-radius: 0 0 var(--radius-sm) var(--radius-sm); background: var(--bg-surface); font-size: 0.92rem; line-height: 1.6;"
+            >
+              <h4>1. Fundamentos &amp; Intuición del Solucionario</h4>
+              <p>Al resolver las preguntas 3 y 4 de la PC3, recuerda verificar los límites de integración en coordenadas cilíndricas y el cálculo del Jacobiano.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- COLUMNA DERECHA: PANEL DE INTEGRIDAD Y PUBLICACIÓN (HU-34) -->
+        <aside class="filters-sidebar" style="position: sticky; top: 92px;" aria-label="Confirmación de integridad y publicación">
+          <button
+            type="submit"
+            id="adv-submit-publish-btn"
+            class="btn-primary"
+            disabled
+            style="width: 100%; justify-content: center; padding: 0.85rem 1rem; font-size: 0.92rem; margin-bottom: 1.15rem; opacity: 0.45; cursor: not-allowed;"
+          >
+            <span class="material-symbols-outlined" style="font-size: 1.1rem;" aria-hidden="true">upload</span>
+            <span>Publicar Material (+10 Karma)</span>
+          </button>
+
+          <label class="checkbox-label" style="align-items: flex-start; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5;">
+            <input type="checkbox" id="adv-integrity-checkbox" style="margin-top: 0.2rem;" />
+            <span>
+              Confirmo que este aporte cumple con el <strong>Reglamento de Integridad Académica UPC</strong> y no contiene evaluaciones en curso ni material protegido por derechos de autor ajenos.
+            </span>
+          </label>
+
+          <p id="adv-validation-hint" style="font-size: 0.75rem; color: var(--color-primary); font-weight: 700; margin-top: 0.85rem;" aria-live="polite">
+            * Marca la casilla de integridad académica para habilitar el botón de publicación.
+          </p>
+        </aside>
+
+      </div>
+    </form>
+
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <strong>DataCollaborate <span style="color: var(--color-primary);">UPC</span></strong>
+      <div class="footer-links">
+        <a href="#integridad">Normas de Integridad Académica</a>
+        <a href="#licencias">Licencias Creative Commons</a>
+        <a href="#soporte">Soporte LTI</a>
+      </div>
+      <span>© 2026 Red Universitaria de Recursos Abiertos UPC.</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

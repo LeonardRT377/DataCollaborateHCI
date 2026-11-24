@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MA263 • Cálculo II — DataCollaborate UPC</title>
+  <!-- Tipografía Oficial: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Iconografía Oficial: Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <!-- Hoja de Estilos Global -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Enlace de accesibilidad para saltar al contenido principal (WCAG) -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- HEADER GLOBAL COMÚN (2 PESTAÑAS OFICIALES: INICIO Y COMUNIDAD) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <a href="index.html" class="brand-logo" aria-label="DataCollaborate UPC - Ir al Inicio">
+          <span>DataCollaborate</span>
+          <span class="brand-upc">UPC</span>
+        </a>
+      </div>
+
+      <nav id="primary-navigation" class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-tab active" aria-current="page">INICIO</a>
+        <a href="comunidad.html" class="nav-tab">COMUNIDAD</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Píldora de Karma Verde Esmeralda Unificada -->
+        <div class="karma-pill" aria-live="polite" title="Puntos de Karma acumulados">
+          <span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span>
+          <span><strong id="global-karma-counter">340</strong> Karma</span>
+        </div>
+
+        <!-- Campana de Notificaciones (HU-02) -->
+        <div style="position: relative;">
+          <button type="button" id="notif-trigger-btn" class="icon-action-btn" aria-label="Ver notificaciones (2 no leídas)" aria-expanded="false" aria-controls="notif-dropdown">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+            <span id="notif-unread-dot" class="notification-badge" aria-hidden="true"></span>
+          </button>
+
+          <section id="notif-dropdown" class="dropdown-panel notifications-panel" aria-label="Panel de notificaciones recientes">
+            <div class="dropdown-header">
+              <h2 class="dropdown-title">
+                Notificaciones
+                <span id="notif-count-pill" class="count-pill">2</span>
+              </h2>
+              <button type="button" id="mark-all-read-btn" class="text-action-btn">Marcar todas como leídas</button>
+            </div>
+            <ul class="notification-list">
+              <li class="notification-item unread" tabindex="0">
+                <span class="notif-icon chat" aria-hidden="true"><span class="material-symbols-outlined">chat_bubble</span></span>
+                <div class="notif-content">
+                  <p><strong>Lucas Peñaloza</strong> respondió a tu duda en: <strong>Pregunta 3 de la PC2...</strong></p>
+                  <span class="notif-time">Hace 10 min</span>
+                </div>
+              </li>
+              <li class="notification-item unread" tabindex="0">
+                <span class="notif-icon karma" aria-hidden="true"><span class="material-symbols-outlined">local_fire_department</span></span>
+                <div class="notif-content">
+                  <p>¡Tu solucionario es un éxito! Ha superado los 100 upvotes. <span class="karma-gain">+50 Karma</span></p>
+                  <span class="notif-time">Hace 2 horas</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Menú de Usuario Autenticado (HU-01) -->
+        <div style="position: relative;">
+          <button type="button" id="user-menu-btn" class="user-Menu-trigger" aria-label="Abrir menú de perfil de Valeria C." aria-expanded="false" aria-controls="user-dropdown">
+            <span class="user-avatar" aria-hidden="true">VC<span class="status-dot"></span></span>
+            <span class="user-meta">
+              <span class="user-name">Valeria C.</span>
+              <span class="user-handle">@valeria.upc</span>
+            </span>
+            <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="user-dropdown" class="dropdown-panel user-dropdown" role="menu" aria-label="Opciones de cuenta personal">
+            <div class="user-dropdown-header">
+              <span class="user-avatar" aria-hidden="true">VC</span>
+              <div>
+                <div class="user-name">Valeria C.</div>
+                <div class="user-handle">@valeria.upc</div>
+              </div>
+            </div>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Mi Perfil">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
+              <div>Ver perfil</div>
+            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Guardados">
+              <span class="material-symbols-outlined" aria-hidden="true">bookmark</span>
+              <div>Guardados<small>Publicaciones guardadas</small></div>
+            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Historial">
+              <span class="material-symbols-outlined" aria-hidden="true">history</span>
+              <div>Historial<small>Vistos recientemente</small></div>
+            </button>
+            <div class="user-dropdown-divider" role="separator"></div>
+            <button type="button" class="user-dropdown-item logout" role="menuitem" data-menu-action="Cerrar sesión">
+              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+              <div>Cerrar sesión</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL: VISTA DE CURSO MA263 • CÁLCULO II (HU-17 a HU-20) -->
+  <main id="main-content" class="container" style="padding: 2rem 1.5rem 4rem;">
+
+    <!-- Migas de Pan -->
+    <div class="breadcrumb-bar">
+      <nav aria-label="Ruta de navegación">
+        <a href="index.html" class="text-action-btn">Inicio</a>
+        <span aria-hidden="true"> / </span>
+        <a href="index.html#view-catalog" class="text-action-btn">Catálogo General de Cursos</a>
+        <span aria-hidden="true"> / </span>
+        <strong style="color: var(--text-main);" aria-current="page">MA263 • Cálculo II</strong>
+      </nav>
+      <a href="foro-curso.html" class="section-link" style="font-size: 0.82rem;">
+        <span class="material-symbols-outlined" style="font-size: 1rem;" aria-hidden="true">forum</span>
+        <span>Ir al foro de MA263</span>
+      </a>
+    </div>
+
+    <!-- Encabezado de la Asignatura -->
+    <div style="margin-bottom: 1.75rem;">
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.35rem;">
+        <h1 class="catalog-main-title" style="margin-bottom: 0;">MA263 • Cálculo II</h1>
+        <span class="credit-pill" style="background: #E8F0FE; color: #1967D2; font-size: 0.8rem;">4 Créditos</span>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.4rem;">
+        <span class="material-symbols-outlined" style="font-size: 1.1rem; color: var(--color-primary);" aria-hidden="true">verified</span>
+        <span id="course-total-verified">38 recursos académicos</span>
+      </p>
+    </div>
+
+    <!-- Layout Principal: Filtros Laterales + Recursos del Curso -->
+    <div class="catalog-layout">
+
+      <!-- Barra Lateral Izquierda: Formato, Tipo de Contenido y Control de Calidad (HU-18, HU-19) -->
+      <aside class="filters-sidebar" aria-label="Filtros activos del curso">
+        <div class="filters-header-row">
+          <h2>
+            <span class="material-symbols-outlined" style="font-size: 1.05rem; color: var(--color-primary);" aria-hidden="true">filter_alt</span>
+            <span>Filtros Activos</span>
+          </h2>
+          <button type="button" id="course-reset-filters-btn" class="text-action-btn">Limpiar todos</button>
+        </div>
+
+        <!-- Formato del Material (HU-18) -->
+        <div class="filter-group">
+          <div class="filter-group-header">
+            <span>FORMATO DEL MATERIAL</span>
+          </div>
+          <div class="checkbox-list">
+            <label class="checkbox-label">
+              <span><input type="checkbox" class="course-format-cb" value="Video" checked /> Video explicativo</span>
+              <span class="facet-count">18</span>
+            </label>
+            <label class="checkbox-label">
+              <span><input type="checkbox" class="course-format-cb" value="PDF" checked /> Apunte / Resumen PDF</span>
+              <span class="facet-count">12</span>
+            </label>
+            <label class="checkbox-label">
+              <span><input type="checkbox" class="course-format-cb" value="Drive" checked /> Carpeta Drive / Repositorio</span>
+              <span class="facet-count">5</span>
+            </label>
+            <label class="checkbox-label">
+              <span><input type="checkbox" class="course-format-cb" value="Geogebra" checked /> Plantillas Excel / Código</span>
+              <span class="facet-count">3</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tipo de Contenido (Nuevo filtro del diseño unificado) -->
+        <div class="filter-group">
+          <div class="filter-group-header">
+            <span>TIPO DE CONTENIDO</span>
+          </div>
+          <div class="checkbox-list">
+            <label class="checkbox-label">
+              <span><input type="checkbox" class="course-content-type-cb" value="interactivo" /> Con software interactivo</span>
+              <span class="facet-count">8</span>
+            </label>
+            <label class="checkbox-label">
+              <span><input type="checkbox" class="course-content-type-cb" value="descargable" /> Material descargable</span>
+              <span class="facet-count">22</span>
+            </label>
+            <label class="checkbox-label">
+              <span><input type="checkbox" class="course-content-type-cb" value="solucionario" /> Con solucionario paso a paso</span>
+              <span class="facet-count">15</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Control de Calidad Comunitario (HU-19) -->
+        <div class="filter-group">
+          <div class="filter-group-header">
+            <span>CONTROL DE CALIDAD</span>
+          </div>
+          <div class="checkbox-list">
+            <label class="checkbox-label">
+              <span><input type="radio" name="course-quality" class="course-quality-radio" value="50" style="accent-color: var(--color-primary); margin-right: 0.45rem;" /> Más de 50 votos positivos</span>
+              <span class="facet-count">14</span>
+            </label>
+            <label class="checkbox-label">
+              <span><input type="radio" name="course-quality" class="course-quality-radio" value="20" style="accent-color: var(--color-primary); margin-right: 0.45rem;" /> Más de 20 votos positivos</span>
+              <span class="facet-count">26</span>
+            </label>
+            <label class="checkbox-label">
+              <span><input type="radio" name="course-quality" class="course-quality-radio" value="0" checked style="accent-color: var(--color-primary); margin-right: 0.45rem;" /> Cualquier cantidad de votos</span>
+              <span class="facet-count">38</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Columna Principal: Barra de Búsqueda Interna + Grilla 2 Columnas de Materiales -->
+      <div class="catalog-main-area">
+
+        <!-- Barra de Herramientas Compacta (HU-17: Búsqueda interna, HU-20: Toggle Lista/Cuadrícula) -->
+        <div class="catalog-toolbar" style="margin-bottom: 1.35rem;">
+          <div class="catalog-search-box">
+            <span class="material-symbols-outlined" style="color: var(--text-muted);" aria-hidden="true">search</span>
+            <label for="course-internal-search" class="sr-only">Buscar dentro de MA263 Cálculo II</label>
+            <input
+              type="text"
+              id="course-internal-search"
+              placeholder="Buscar dentro de Cálculo II (ej. Polares, PC3, Lagrange, Green)..."
+              autocomplete="off"
+            />
+            <button type="button" id="course-search-clear-btn" class="clear-search-btn" aria-label="Limpiar búsqueda interna">
+              <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="sort-control">
+              <label for="course-sort-select">ORDENAR:</label>
+              <select id="course-sort-select" class="sort-select">
+                <option value="votes-desc">Más votados</option>
+                <option value="recent">Más recientes</option>
+                <option value="title-asc">Título (A - Z)</option>
+              </select>
+            </div>
+
+            <span class="results-summary-text" id="course-results-counter">4 de 38 recursos</span>
+
+            <div class="view-toggle-group" role="group" aria-label="Alternar vista de recursos del curso">
+              <button type="button" id="course-grid-btn" class="view-toggle-btn active" aria-label="Vista en cuadrícula" aria-pressed="true">
+                <span class="material-symbols-outlined" aria-hidden="true">grid_view</span>
+              </button>
+              <button type="button" id="course-list-btn" class="view-toggle-btn" aria-label="Vista en lista" aria-pressed="false">
+                <span class="material-symbols-outlined" aria-hidden="true">view_list</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenedor de Tarjetas con Borde Superior Borgoña (2 columnas en Desktop) -->
+        <div id="course-resources-container" class="course-resources-grid" aria-live="polite">
+          <!-- Renderizado dinámico desde main.js -->
+        </div>
+
+        <!-- Paginación Inferior -->
+        <div class="pagination-bar" aria-label="Paginación de recursos del curso">
+          <span class="results-summary-text">Mostrando página 1 de 3</span>
+          <div class="pagination-controls">
+            <button type="button" class="page-btn" disabled>&lt; Anterior</button>
+            <button type="button" class="page-btn active">1</button>
+            <button type="button" class="page-btn" onclick="window.location.href='resultados.html'">2</button>
+            <button type="button" class="page-btn" onclick="window.location.href='resultados.html'">3</button>
+            <button type="button" class="page-btn" onclick="window.location.href='resultados.html'">Siguiente &gt;</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Botón Flotante Principal (+ Subir nuevo material) -->
+  <button type="button" id="fab-upload-btn" class="fab-upload" aria-label="Subir nuevo material académico">
+    <span class="material-symbols-outlined" aria-hidden="true">add</span>
+    <span>Subir nuevo material</span>
+  </button>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Footer Institucional Unificado -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <strong>DataCollaborate <span style="color: var(--color-primary);">UPC</span></strong>
+      <div class="footer-links">
+        <a href="#integridad">Normas de Integridad Académica</a>
+        <a href="#licencias">Licencias Creative Commons</a>
+        <a href="#soporte">Soporte LTI</a>
+      </div>
+      <span>© 2026 Red Universitaria de Recursos Abiertos.</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

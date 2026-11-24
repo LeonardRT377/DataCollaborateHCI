@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Cómo plantear el cambio de variables en la PC3? — DataCollaborate UPC</title>
+  <!-- Tipografía Oficial: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Iconografía Oficial: Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <!-- Hoja de Estilos Global -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Enlace de accesibilidad para saltar al contenido principal (WCAG) -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- HEADER GLOBAL COMÚN (2 PESTAÑAS OFICIALES: INICIO Y COMUNIDAD) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <a href="index.html" class="brand-logo" aria-label="DataCollaborate UPC - Ir al Inicio">
+          <span>DataCollaborate</span>
+          <span class="brand-upc">UPC</span>
+        </a>
+      </div>
+
+      <nav id="primary-navigation" class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-tab">INICIO</a>
+        <a href="comunidad.html" class="nav-tab active" aria-current="page">COMUNIDAD</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="karma-pill" aria-live="polite" title="Puntos de Karma acumulados">
+          <span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span>
+          <span><strong id="global-karma-counter">340</strong> Karma</span>
+        </div>
+
+        <!-- Campana de Notificaciones (HU-02) -->
+        <div style="position: relative;">
+          <button type="button" id="notif-trigger-btn" class="icon-action-btn" aria-label="Ver notificaciones" aria-expanded="false" aria-controls="notif-dropdown">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+            <span id="notif-unread-dot" class="notification-badge" aria-hidden="true"></span>
+          </button>
+          <section id="notif-dropdown" class="dropdown-panel notifications-panel" aria-label="Panel de notificaciones recientes">
+            <div class="dropdown-header">
+              <h2 class="dropdown-title">Notificaciones <span id="notif-count-pill" class="count-pill">2</span></h2>
+              <button type="button" id="mark-all-read-btn" class="text-action-btn">Marcar todas como leídas</button>
+            </div>
+            <ul class="notification-list">
+              <li class="notification-item unread" tabindex="0">
+                <span class="notif-icon karma" aria-hidden="true"><span class="material-symbols-outlined">local_fire_department</span></span>
+                <div class="notif-content">
+                  <p>Joaquín Saldaña agradeció tu respuesta en <strong>MA263 • Cálculo II</strong>.</p>
+                  <span class="notif-time">Hace 10 min</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Menú de Usuario Autenticado (HU-01) -->
+        <div style="position: relative;">
+          <button type="button" id="user-menu-btn" class="user-Menu-trigger" aria-label="Abrir menú de perfil de Valeria C." aria-expanded="false" aria-controls="user-dropdown">
+            <span class="user-avatar" aria-hidden="true">VC<span class="status-dot"></span></span>
+            <span class="user-meta">
+              <span class="user-name">Valeria C.</span>
+              <span class="user-handle">@valeria.upc</span>
+            </span>
+            <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="user-dropdown" class="dropdown-panel user-dropdown" role="menu" aria-label="Opciones de cuenta personal">
+            <div class="user-dropdown-header">
+              <span class="user-avatar" aria-hidden="true">VC</span>
+              <div>
+                <div class="user-name">Valeria C.</div>
+                <div class="user-handle">@valeria.upc</div>
+              </div>
+            </div>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Mi Perfil">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
+              <div>Ver perfil</div>
+            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Guardados">
+              <span class="material-symbols-outlined" aria-hidden="true">bookmark</span>
+              <div>Guardados<small>Publicaciones guardadas</small></div>
+            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Historial">
+              <span class="material-symbols-outlined" aria-hidden="true">history</span>
+              <div>Historial<small>Vistos recientemente</small></div>
+            </button>
+            <div class="user-dropdown-divider" role="separator"></div>
+            <button type="button" class="user-dropdown-item logout" role="menuitem" data-menu-action="Cerrar sesión">
+              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+              <div>Cerrar sesión</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL: DETALLE DE DISCUSIÓN UNIFICADO (HU-43) -->
+  <main id="main-content" class="container" style="padding: 2rem 1.5rem 4rem;">
+
+    <!-- Migas de Pan -->
+    <div class="breadcrumb-bar">
+      <nav aria-label="Ruta de navegación">
+        <a href="comunidad.html" class="text-action-btn">← Comunidad</a>
+        <span aria-hidden="true"> / </span>
+        <a href="foro-curso.html" class="chip chip-youtube" style="text-decoration: none;">MA263 • Cálculo II</a>
+        <span aria-hidden="true"> / </span>
+        <strong style="color: var(--text-main);" aria-current="page">Pregunta 4 • PC3 Rivas</strong>
+      </nav>
+    </div>
+
+    <!-- Encabezado de la Pregunta (Diseño limpio y enfocado) -->
+    <div style="margin-bottom: 1.5rem;">
+      <span class="semester-badge" style="margin-bottom: 0.75rem;">Coordenadas Esféricas &amp; Jacobianos</span>
+      <h1 id="question-main-title" class="catalog-main-title" style="max-width: 920px; margin-bottom: 0.75rem; line-height: 1.25;">
+        ¿Cómo plantear el cambio de variables en la pregunta 4 de la PC3 del profe Rivas?
+      </h1>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; font-size: 0.84rem; color: var(--text-secondary);">
+        <span class="user-avatar" style="width: 32px; height: 32px; font-size: 0.75rem; background: var(--color-primary-light); color: var(--color-primary);" aria-hidden="true">JS</span>
+        <strong style="color: var(--text-main);">Joaquín Saldaña</strong>
+        <span style="color: var(--text-muted);">• Hace 25 min</span>
+        <span class="karma-pill" style="padding: 0.15rem 0.6rem; font-size: 0.75rem;">🔥 140 Karma</span>
+      </div>
+    </div>
+
+    <!-- Layout Principal: Hilo Detallado (Izquierda) + Código de Honor UPC (Derecha) -->
+    <div style="display: grid; grid-template-columns: 1fr 300px; gap: 1.75rem; align-items: start;" class="catalog-layout">
+
+      <!-- COLUMNA CENTRAL: PREGUNTA + GALERÍA + EDITOR + RESPUESTAS -->
+      <div>
+
+        <!-- Tarjeta Principal de la Pregunta -->
+        <article class="catalog-course-card" style="margin-bottom: 1.5rem;" aria-labelledby="question-main-title">
+          <p style="font-size: 0.93rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 0.85rem;">
+            Hola a todos, estoy intentando resolver la pregunta 4 de la PC3 del profesor Rivas sobre volumen de sólidos de revolución e integración múltiple. Al realizar el cambio a coordenadas esféricas, mi límite para el ángulo polar <strong>φ</strong> me genera una indeterminación en la frontera cónica y me sale un factor negativo en el Jacobiano. Adjunto la foto de mis apuntes y el gráfico del sólido en el cuaderno para ver en qué paso me estoy desfasando con el radio.
+          </p>
+
+          <!-- Bloque Matemático Legible con Copiado de LaTeX (HU-43 CA01) -->
+          <div class="math-formula-box">
+            <code id="latex-formula-code" data-latex="\iiint_E (x^2 + y^2 + z^2)\, dV \quad \text{con } |J| = \rho^2 \sin(\varphi), \; z = \sqrt{4 - x^2 - y^2}">
+              ∭<sub>E</sub> (x² + y² + z²) dV &nbsp;|&nbsp; |J| = ρ² sen(φ) &nbsp;|&nbsp; z = √(4 − x² − y²)
+            </code>
+            <button type="button" id="copy-latex-btn" class="frequent-chip" style="padding: 0.3rem 0.75rem; font-size: 0.76rem;">
+              <span class="material-symbols-outlined" style="font-size: 0.95rem;" aria-hidden="true">content_copy</span>
+              <span>Copiar LaTeX</span>
+            </button>
+          </div>
+
+          <!-- Galería de 2 Miniaturas Ampliables: Sólido 3D y Apuntes PC3 (HU-43 CA01) -->
+          <div class="evidence-gallery" role="group" aria-label="Evidencia visual adjunta por el estudiante">
+            <button
+              type="button"
+              class="evidence-thumb-btn"
+              data-evidence="solido"
+              aria-label="Ampliar miniatura: Gráfico del Sólido 3D (Cono y Casquete Esférico)"
+            >
+              <svg viewBox="0 0 240 140" width="100%" height="125" role="img" aria-label="Boceto del sólido tridimensional delimitado por cono y esfera">
+                <rect width="240" height="140" fill="#F4F1F8" />
+                <line x1="120" y1="15" x2="120" y2="125" stroke="#574142" stroke-width="1.2" stroke-dasharray="3 3" />
+                <line x1="40" y1="110" x2="200" y2="110" stroke="#574142" stroke-width="1.2" />
+                <path d="M70 55 Q120 15 170 55" fill="rgba(139,30,45,0.16)" stroke="#8B1E2D" stroke-width="2" />
+                <ellipse cx="120" cy="55" rx="50" ry="14" fill="rgba(139,30,45,0.1)" stroke="#8B1E2D" stroke-width="1.8" />
+                <path d="M70 55 L120 110 L170 55" fill="rgba(0,108,78,0.12)" stroke="#006C4E" stroke-width="2" />
+              </svg>
+              <span class="evidence-thumb-caption">
+                <span class="material-symbols-outlined" style="font-size: 0.85rem;" aria-hidden="true">zoom_in</span>
+                Sólido 3D
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="evidence-thumb-btn"
+              data-evidence="apuntes"
+              aria-label="Ampliar miniatura: Fotografía de Apuntes PC3 en cuaderno"
+            >
+              <svg viewBox="0 0 240 140" width="100%" height="125" role="img" aria-label="Foto de cuaderno cuadriculado con cálculo de límites en esféricas">
+                <rect width="240" height="140" fill="#F6F2E9" />
+                <g stroke="#DDD6C7" stroke-width="1">
+                  <line x1="0" y1="28" x2="240" y2="28" />
+                  <line x1="0" y1="56" x2="240" y2="56" />
+                  <line x1="0" y1="84" x2="240" y2="84" />
+                  <line x1="0" y1="112" x2="240" y2="112" />
+                </g>
+                <text x="16" y="46" fill="#1B1B21" font-family="monospace" font-size="11" font-weight="bold">x² + y² + z² = ρ²</text>
+                <text x="16" y="72" fill="#8B1E2D" font-family="monospace" font-size="11" font-weight="bold">J = ρ² sin(φ)</text>
+                <text x="16" y="98" fill="#006C4E" font-family="monospace" font-size="10">0 ≤ φ ≤ π/4 ?</text>
+              </svg>
+              <span class="evidence-thumb-caption">
+                <span class="material-symbols-outlined" style="font-size: 0.85rem;" aria-hidden="true">description</span>
+                Apuntes PC3
+              </span>
+            </button>
+          </div>
+
+          <!-- Acciones sobre la Pregunta (Guardar, Seguir, Compartir - HU-43 CA02) -->
+          <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; padding-top: 0.85rem; border-top: 1px solid var(--border-color);">
+            <button type="button" id="save-discussion-btn" class="frequent-chip" aria-pressed="false">
+              <span class="material-symbols-outlined" style="font-size: 1rem;" aria-hidden="true">bookmark</span>
+              <span>Guardar duda</span>
+            </button>
+            <button type="button" id="follow-discussion-btn" class="frequent-chip" aria-pressed="false">
+              <span class="material-symbols-outlined" style="font-size: 1rem;" aria-hidden="true">notifications</span>
+              <span>Seguir hilo</span>
+            </button>
+            <button type="button" id="share-discussion-btn" class="frequent-chip">
+              <span class="material-symbols-outlined" style="font-size: 1rem;" aria-hidden="true">share</span>
+              <span>Compartir enlace</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Editor de Respuesta Limpio (HU-43 CA03, CA04, CA05) -->
+        <section class="catalog-course-card" style="margin-bottom: 1.75rem;" aria-labelledby="reply-box-title">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem;">
+            <h2 id="reply-box-title" style="font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem;">
+              <span class="material-symbols-outlined" style="color: var(--color-primary); font-size: 1.15rem;" aria-hidden="true">edit_note</span>
+              <span>Tu respuesta para ayudar a Joaquín</span>
+            </h2>
+            <span style="font-size: 0.74rem; font-family: monospace; color: var(--text-muted); font-weight: 700;">&lt;&gt; Soporta LaTeX ($...$)</span>
+          </div>
+
+          <form id="discussion-answer-form">
+            <label for="answer-editor-textarea" class="sr-only">Escribe tu solución detallada para Joaquín</label>
+            <textarea
+              id="answer-editor-textarea"
+              rows="4"
+              required
+              placeholder="¿Conoces la solución o tienes alguna sugerencia para Joaquín? Escribe tu respuesta detallada aquí..."
+              style="width: 100%; padding: 0.9rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-page); resize: vertical; margin-bottom: 0.85rem; font-size: 0.9rem;"
+            ></textarea>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+              <!-- Herramientas compactas B / I / fx -->
+              <div style="display: flex; align-items: center; gap: 0.35rem;" role="toolbar" aria-label="Formato de respuesta">
+                <button type="button" class="page-btn format-insert-btn" data-snippet="**texto en negrita**" style="height: 30px; min-width: 30px;" title="Negrita"><strong>B</strong></button>
+                <button type="button" class="page-btn format-insert-btn" data-snippet="*texto en cursiva*" style="height: 30px; min-width: 30px;" title="Cursiva"><em>I</em></button>
+                <button type="button" class="page-btn format-insert-btn" data-snippet=" |J| = ρ² sen(φ) " style="height: 30px; padding: 0 0.55rem; font-size: 0.78rem;" title="Insertar fórmula matemática"><em>fx</em></button>
+              </div>
+
+              <button type="submit" class="btn-primary">
+                <span class="material-symbols-outlined" style="font-size: 1rem;" aria-hidden="true">send</span>
+                <span>Publicar respuesta (+5 Karma)</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Cabecera y Filtros de Respuestas de la Comunidad (HU-43 CA06) -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem;">
+            <span class="material-symbols-outlined" style="color: var(--color-primary); font-size: 1.15rem;" aria-hidden="true">forum</span>
+            <span><span id="answers-total-count">2</span> respuestas de la comunidad</span>
+          </h2>
+
+          <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;" role="group" aria-label="Ordenar o filtrar respuestas">
+            <button type="button" class="frequent-chip answer-filter-btn active" data-mode="votes">Más votadas</button>
+            <button type="button" class="frequent-chip answer-filter-btn" data-mode="recent">Más recientes</button>
+            <button type="button" class="frequent-chip answer-filter-btn" data-mode="delegate">Solo delegados</button>
+          </div>
+        </div>
+
+        <!-- Lista de Respuestas (Tarjeta validada con borde izquierdo verde + botones Útil y Comentar) -->
+        <div id="discussion-answers-list" style="display: flex; flex-direction: column; gap: 1.1rem;" aria-live="polite">
+          <!-- Renderizado dinámico desde main.js -->
+        </div>
+
+      </div>
+
+      <!-- BARRA LATERAL DERECHA: CÓDIGO DE HONOR UPC -->
+      <aside class="filters-sidebar" aria-labelledby="honor-code-heading">
+        <h2 id="honor-code-heading" style="font-size: 0.95rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.65rem;">
+          <span class="material-symbols-outlined" style="font-size: 1.15rem; color: var(--color-primary);" aria-hidden="true">verified_user</span>
+          <span>Código de Honor UPC</span>
+        </h2>
+        <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 0.9rem;">
+          Mantén el respeto y la cortesía académica. Las respuestas duplicadas o con plagio serán moderadas por el delegado de curso.
+        </p>
+        <a href="#integridad" class="section-link" style="font-size: 0.8rem;">
+          <span>Ver normas comunitarias</span>
+          <span class="material-symbols-outlined" style="font-size: 0.95rem;" aria-hidden="true">arrow_forward</span>
+        </a>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Modal Lightbox para Ampliar las Miniaturas de Evidencia (HU-43 CA01) -->
+  <div
+    id="image-lightbox-modal"
+    class="unified-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="unified-modal-card" style="max-width: 720px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+        <h2 id="lightbox-title" style="font-size: 1.05rem; font-weight: 800;">Evidencia adjunta (Vista ampliada)</h2>
+        <button type="button" id="close-lightbox-btn" class="icon-action-btn" aria-label="Cerrar imagen ampliada">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="lightbox-body" style="background: var(--bg-page); padding: 1.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); text-align: center;">
+        <!-- Contenido dinámico según miniatura seleccionada -->
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Footer Institucional Unificado -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <strong>DataCollaborate <span style="color: var(--color-primary);">UPC</span></strong>
+      <div class="footer-links">
+        <a href="#integridad">Normas de Integridad Académica</a>
+        <a href="#licencias">Licencias Creative Commons</a>
+        <a href="#soporte">Soporte LTI</a>
+      </div>
+      <span>© 2026 Red Universitaria de Recursos Abiertos.</span>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataCollaborate UPC — Repositorio Académico Colaborativo</title>
+  <!-- Tipografía Oficial: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Iconografía Oficial: Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <!-- Hoja de Estilos Global -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Enlace de accesibilidad para saltar directo al contenido (WCAG) -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- 1. HEADER GLOBAL COMÚN (HU-01: Menú Usuario, HU-02: Notificaciones) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="#inicio" class="brand-logo" id="logo-home-link" aria-label="DataColaborathe UPC - Ir al Inicio">
+          <span>DataCollaborate</span>
+          <span class="brand-upc">UPC</span>
+        </a>
+      </div>
+
+      <!-- Navegación Global (2 pestañas oficiales: Inicio y Comunidad) -->
+      <nav id="primary-navigation" class="main-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-tab active" data-target="view-home" aria-current="page">INICIO</button>
+        <a href="comunidad.html" class="nav-tab">COMUNIDAD</a>
+      </nav>
+
+      <!-- Acciones de Usuario: Karma, Notificaciones y Perfil -->
+      <div class="header-actions">
+        
+        <!-- Píldora de Karma en Tiempo Real -->
+        <div class="karma-pill" aria-live="polite" title="Puntos de Karma acumulados por tus aportes">
+          <span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span>
+          <span><strong id="global-karma-counter">340</strong> Karma</span>
+        </div>
+
+        <!-- Botón de Campana de Notificaciones (HU-02) -->
+        <div style="position: relative;">
+          <button type="button" id="notif-trigger-btn" class="icon-action-btn" aria-label="Ver notificaciones (2 no leídas)" aria-expanded="false" aria-controls="notif-dropdown">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+            <span id="notif-unread-dot" class="notification-badge" aria-hidden="true"></span>
+          </button>
+
+          <!-- Panel Desplegable de Notificaciones -->
+          <section id="notif-dropdown" class="dropdown-panel notifications-panel" aria-label="Panel de notificaciones recientes">
+            <div class="dropdown-header">
+              <h2 class="dropdown-title">
+                Notificaciones
+                <span id="notif-count-pill" class="count-pill">2</span>
+              </h2>
+              <button type="button" id="mark-all-read-btn" class="text-action-btn">Marcar todas como leídas</button>
+            </div>
+            <ul class="notification-list" id="notification-items-list">
+              <li class="notification-item unread" tabindex="0">
+                <span class="notif-icon chat" aria-hidden="true">
+                  <span class="material-symbols-outlined">chat_bubble</span>
+                </span>
+                <div class="notif-content">
+                  <p><strong>Lucas Peñaloza</strong> respondió a tu duda en: <strong>Pregunta 3 de la PC2...</strong></p>
+                  <span class="notif-time">Hace 10 min</span>
+                </div>
+              </li>
+              <li class="notification-item unread" tabindex="0">
+                <span class="notif-icon karma" aria-hidden="true">
+                  <span class="material-symbols-outlined">local_fire_department</span>
+                </span>
+                <div class="notif-content">
+                  <p>¡Tu solucionario es un éxito! Ha superado los 100 upvotes. <span class="karma-gain">+50 Karma</span></p>
+                  <span class="notif-time">Hace 2 horas</span>
+                </div>
+              </li>
+              <li class="notification-item" tabindex="0">
+                <span class="notif-icon like" aria-hidden="true">
+                  <span class="material-symbols-outlined">thumb_up</span>
+                </span>
+                <div class="notif-content">
+                  <p>A <strong>Mateo Barandiarán</strong> y 12 personas más les sirvió tu aporte en Finanzas de Empresa.</p>
+                  <span class="notif-time">Ayer</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Menú de Usuario Autenticado (HU-01) -->
+        <div style="position: relative;">
+          <button type="button" id="user-menu-btn" class="user-Menu-trigger" aria-label="Abrir menú de perfil de Valeria C." aria-expanded="false" aria-controls="user-dropdown">
+            <span class="user-avatar" aria-hidden="true">
+              VC
+              <span class="status-dot"></span>
+            </span>
+            <span class="user-meta">
+              <span class="user-name">Valeria C.</span>
+              <span class="user-handle">@valeria.upc</span>
+            </span>
+            <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Menú Desplegable de Usuario -->
+          <div id="user-dropdown" class="dropdown-panel user-dropdown" role="menu" aria-label="Opciones de cuenta personal">
+            <div class="user-dropdown-header">
+              <span class="user-avatar" aria-hidden="true">VC</span>
+              <div>
+                <div class="user-name">Valeria C.</div>
+                <div class="user-handle">@valeria.upc</div>
+              </div>
+            </div>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Mi Perfil">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
+              <div>Mi Perfil</div>
+            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Guardados">
+              <span class="material-symbols-outlined" aria-hidden="true">bookmark</span>
+              <div>
+                Guardados
+                <small>Publicaciones guardadas</small>
+              </div>
+            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Historial">
+              <span class="material-symbols-outlined" aria-hidden="true">history</span>
+              <div>
+                Historial
+                <small>Vistos recientemente</small>
+              </div>
+            </button>
+            <div class="user-dropdown-divider" role="separator"></div>
+            <button type="button" class="user-dropdown-item logout" role="menuitem" data-menu-action="Cerrar sesión">
+              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+              <div>Cerrar sesión</div>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL (VISTAS SPA) -->
+  <main id="main-content" class="container">
+
+    <!-- 2. PANTALLA DE INICIO / DASHBOARD (HU-03, HU-04, HU-05, HU-06, HU-24) -->
+    <section id="view-home" class="view-section active" aria-labelledby="home-greeting-title">
+      
+      <!-- Saludo y Contexto Académico -->
+      <div class="hero-banner">
+        <span class="semester-badge">Semestre 2026-II • Facultad de Ingeniería • Ingeniería de Software</span>
+        <h1 id="home-greeting-title" class="hero-title">¡Hola, Valeria! ¿Qué vas a repasar hoy?</h1>
+        <p class="hero-subtitle">Repositorio académico colaborativo de la universidad. Consulta materiales valiosos sin restricciones.</p>
+      </div>
+
+      <!-- Carrusel / Grilla de Cursos Matriculados (HU-03) -->
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 class="section-title">Mis Cursos Matriculados</h2>
+          <span class="sync-badge">
+            <span class="material-symbols-outlined" style="font-size: 1rem;" aria-hidden="true">sync</span>
+            Sincronizado con Mi UPC
+          </span>
+        </div>
+        <button type="button" id="go-to-catalog-link" class="section-link">
+          Otros Cursos
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+
+      <div class="enrolled-grid" id="enrolled-courses-container" aria-label="Tarjetas de cursos matriculados">
+        <!-- Renderizado dinámico desde main.js -->
+      </div>
+
+      <!-- Barra de Búsqueda Central y Chips de Búsquedas Frecuentes (HU-05, HU-06) -->
+      <div class="search-hub" role="search" aria-label="Búsqueda principal de recursos académicos">
+        <label for="home-search-input" class="sr-only">Buscar recursos por tema, curso o palabra clave</label>
+        <div class="search-bar-wrapper">
+          <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+          <input
+            type="text"
+            id="home-search-input"
+            class="search-input"
+            placeholder="Buscar apuntes, solucionarios o temas (ej. Algoritmos, Integrales dobles)..."
+            autocomplete="off"
+          />
+          <button type="button" id="home-clear-search-btn" class="clear-search-btn" aria-label="Borrar texto de búsqueda">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="frequent-searches" aria-label="Búsquedas frecuentes sugeridas">
+          <span><span class="material-symbols-outlined" style="font-size: 1rem;" aria-hidden="true">local_fire_department</span> Frecuentes:</span>
+          <button type="button" class="frequent-chip" data-query="Integrales dobles">Integrales dobles</button>
+          <button type="button" class="frequent-chip" data-query="IS-LM">Electrostatica / IS-LM</button>
+          <button type="button" class="frequent-chip" data-query="WACC">WACC y Finanzas</button>
+          <button type="button" class="frequent-chip" data-query="">Ver todas</button>
+        </div>
+      </div>
+
+      <!-- Feed Vertical: Publicaciones Más Votadas de Esta Semana (HU-04, HU-24) -->
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2 class="section-title">Las publicaciones más votadas de esta semana</h2>
+          <span class="material-symbols-outlined" style="color: var(--color-secondary);" aria-hidden="true" title="Verificadas por la comunidad">verified</span>
+        </div>
+      </div>
+      <p class="feed-section-subtitle">Material académico con mayor recibimiento por los estudiantes de la UPC en los últimos 7 días.</p>
+
+      <div class="feed-list" id="weekly-feed-container" aria-live="polite">
+        <!-- Renderizado dinámico desde main.js -->
+      </div>
+
+    </section>
+
+    <!-- 3. PANTALLA DE CATÁLOGO GENERAL DE CURSOS (HU-11 a HU-16) -->
+    <section id="view-catalog" class="view-section" aria-labelledby="catalog-title">
+      
+      <div class="breadcrumb-bar">
+        <nav aria-label="Ruta de navegación">
+          <button type="button" class="text-action-btn" id="breadcrumb-home-btn">INICIO</button>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page">CATÁLOGO GENERAL DE CURSOS</span>
+        </nav>
+        <span class="repo-status-pill">REPOSITORIO COLABORATIVO ACTIVO</span>
+      </div>
+
+      <div class="catalog-hero">
+        <div>
+          <p class="catalog-sync-label">• SINCRONIZADO CON LAS MALLAS CURRICULARES DE LA UPC</p>
+          <h1 id="catalog-title" class="catalog-main-title">Catálogo General de Cursos UPC</h1>
+          <p class="catalog-main-desc">
+            Explora la biblioteca descentralizada de asignaturas universitarias. Accede a bancos de evaluaciones resueltas, guías prácticas y notas de cátedra validadas por delegados y la comunidad estudiantil sin restricciones.
+          </p>
+        </div>
+        <div class="indexed-counter-card" aria-label="Total de cursos indexados">
+          <span class="material-symbols-outlined" style="color: var(--color-primary);" aria-hidden="true">menu_book</span>
+          <strong id="total-indexed-number">184</strong>
+          <span>CURSOS INDEXADOS</span>
+        </div>
+      </div>
+
+      <!-- Barra de Herramientas del Catálogo (HU-11, HU-14, HU-15) -->
+      <div class="catalog-toolbar">
+        <div class="catalog-search-box">
+          <span class="material-symbols-outlined" style="color: var(--text-muted);" aria-hidden="true">search</span>
+          <label for="catalog-search-input" class="sr-only">Buscar curso por código oficial o asignatura</label>
+          <input
+            type="text"
+            id="catalog-search-input"
+            placeholder="Buscar por código oficial o asignatura (ej: MA263, CC14, FÍSICA II, FN22)..."
+            autocomplete="off"
+          />
+          <button type="button" id="catalog-clear-btn" class="clear-search-btn" aria-label="Limpiar búsqueda de catálogo">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+          <span class="kbd-shortcut" aria-hidden="true">⌘K</span>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="sort-control">
+            <label for="catalog-sort-select">ORDENAR POR:</label>
+            <select id="catalog-sort-select" class="sort-select">
+              <option value="resources-desc">Más recursos disponibles</option>
+              <option value="resources-asc">Menos recursos disponibles</option>
+              <option value="alpha-asc">Nombre: A - Z</option>
+              <option value="alpha-desc">Nombre: Z - A</option>
+              <option value="credits-desc">Créditos académicos (Mayor a menor)</option>
+            </select>
+          </div>
+
+          <span class="results-summary-text" id="catalog-count-summary">Mostrando 9 de 184 cursos</span>
+
+          <div class="view-toggle-group" role="group" aria-label="Alternar vista del catálogo">
+            <button type="button" id="catalog-grid-btn" class="view-toggle-btn active" aria-label="Vista en cuadrícula" aria-pressed="true">
+              <span class="material-symbols-outlined" aria-hidden="true">grid_view</span>
+            </button>
+            <button type="button" id="catalog-list-btn" class="view-toggle-btn" aria-label="Vista en lista" aria-pressed="false">
+              <span class="material-symbols-outlined" aria-hidden="true">view_list</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout Responsivo: Barra Lateral de Filtros + Grilla de Cursos -->
+      <div class="catalog-layout">
+        
+        <!-- Barra Lateral de Filtros Avanzados (HU-12, HU-13) -->
+        <aside class="filters-sidebar" aria-label="Filtros avanzados del catálogo">
+          <h2 class="filters-sidebar-title">Filtros Avanzados</h2>
+
+          <!-- Filtro por Facultad (HU-12) -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <span>FACULTAD</span>
+              <span>5 Facultades</span>
+            </div>
+            <div class="checkbox-list">
+              <label class="checkbox-label">
+                <span><input type="checkbox" class="faculty-checkbox" value="Ingeniería" checked /> Ingeniería</span>
+                <span class="facet-count">88</span>
+              </label>
+              <label class="checkbox-label">
+                <span><input type="checkbox" class="faculty-checkbox" value="Negocios" checked /> Negocios y Economía</span>
+                <span class="facet-count">42</span>
+              </label>
+              <label class="checkbox-label">
+                <span><input type="checkbox" class="faculty-checkbox" value="Comunicaciones" /> Comunicaciones</span>
+                <span class="facet-count">24</span>
+              </label>
+              <label class="checkbox-label">
+                <span><input type="checkbox" class="faculty-checkbox" value="Diseño" /> Diseño y Arquitectura</span>
+                <span class="facet-count">16</span>
+              </label>
+              <label class="checkbox-label">
+                <span><input type="checkbox" class="faculty-checkbox" value="Salud" /> Ciencias de la Salud</span>
+                <span class="facet-count">14</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filtro por Área / Departamento (HU-12) -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <span>ÁREA / DEPARTAMENTO</span>
+            </div>
+            <div class="area-pills" role="group" aria-label="Filtrar por área académica">
+              <button type="button" class="area-pill-btn active" data-area="Todas">Todas las áreas</button>
+              <button type="button" class="area-pill-btn" data-area="Ciencias Básicas">Ciencias Básicas</button>
+              <button type="button" class="area-pill-btn" data-area="Software">Computación y Software</button>
+              <button type="button" class="area-pill-btn" data-area="Finanzas">Finanzas y Contabilidad</button>
+            </div>
+          </div>
+
+          <!-- Filtro por Créditos Académicos (HU-13) -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <span>CRÉDITOS ACADÉMICOS</span>
+            </div>
+            <div class="credits-selector" role="group" aria-label="Filtrar por número de créditos">
+              <button type="button" class="credit-btn" data-credits="2">2 cr</button>
+              <button type="button" class="credit-btn" data-credits="3">3 cr</button>
+              <button type="button" class="credit-btn active" data-credits="4">4 cr</button>
+              <button type="button" class="credit-btn" data-credits="all">Todos</button>
+            </div>
+          </div>
+
+          <!-- Filtro por Material Disponible (HU-13) -->
+          <div class="filter-group">
+            <div class="filter-group-header">
+              <span>MATERIAL DISPONIBLE</span>
+            </div>
+            <div class="checkbox-list">
+              <label class="checkbox-label">
+                <span><input type="checkbox" class="material-checkbox" value="PC" checked /> Solucionarios de Prácticas (PC)</span>
+              </label>
+              <label class="checkbox-label">
+                <span><input type="checkbox" class="material-checkbox" value="Examenes" checked /> Exámenes Parciales / Finales</span>
+              </label>
+              <label class="checkbox-label">
+                <span><input type="checkbox" class="material-checkbox" value="Laboratorios" /> Guías de Laboratorio y Proyectos</span>
+              </label>
+              <label class="checkbox-label">
+                <span><input type="checkbox" class="material-checkbox" value="Resumenes" /> Resúmenes Teóricos y Formularios</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Área Principal de Resultados del Catálogo -->
+        <div class="catalog-main-area">
+          
+          <!-- Barra de Chips de Filtros Activos -->
+          <div class="active-filters-bar">
+            <div class="active-chips-list" id="active-filter-chips" aria-live="polite">
+              <!-- Renderizado dinámico -->
+            </div>
+            <button type="button" id="reset-catalog-filters-btn" class="text-action-btn">Limpiar todo</button>
+          </div>
+
+          <!-- Contenedor de Tarjetas de Cursos (Cuadrícula / Lista) -->
+          <div id="catalog-courses-grid" class="catalog-courses-container grid-view" aria-live="polite">
+            <!-- Renderizado dinámico desde main.js -->
+          </div>
+
+          <!-- Paginación Numérica (HU-16) -->
+          <div class="pagination-bar" aria-label="Paginación de cursos">
+            <span class="results-summary-text" id="pagination-status-text">Página 1 de 2</span>
+            <div class="pagination-controls">
+              <button type="button" id="prev-page-btn" class="page-btn" aria-label="Página anterior" disabled>&lt;</button>
+              <button type="button" class="page-btn num-page active" data-page="1">1</button>
+              <button type="button" class="page-btn num-page" data-page="2">2</button>
+              <button type="button" id="next-page-btn" class="page-btn" aria-label="Página siguiente">&gt;</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Botón Flotante Principal (+ Subir nuevo material) -->
+  <button type="button" id="fab-upload-btn" class="fab-upload" aria-label="Subir nuevo material académico">
+    <span class="material-symbols-outlined" aria-hidden="true">add</span>
+    <span>Subir nuevo material</span>
+  </button>
+
+  <!-- Contenedor Accesible de Notificaciones Toast en Tiempo Real -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Footer Institucional -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <strong>DataCollaborate <span style="color: var(--color-primary);">UPC</span></strong>
+      <div class="footer-links">
+        <a href="#integridad">Normas de Integridad Académica</a>
+        <a href="#licencias">Licencias Creative Commons</a>
+        <a href="#soporte">Soporte LTI</a>
+      </div>
+      <span>© 2026 Red Universitaria de Recursos Abiertos.</span>
+    </div>
+  </footer>
+
+  <!-- Lógica en Vanilla JavaScript -->
+  <script src="main.js"></script>
+</body>
+</html>
