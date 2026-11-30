@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Editor de Publicación Avanzada — DataColaborathe UPC</title>
+  <title>Editor de Publicación Avanzada — DataCollaborate UPC</title>
   <!-- Tipografía Oficial: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,7 +25,7 @@
         <button type="button" id="mobile-menu-btn" class="mobile-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-navigation">
           <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </button>
-        <a href="index.html" class="brand-logo" aria-label="DataColaborathe UPC - Ir al Inicio">
+        <a href="index.html" class="brand-logo" aria-label="DataCollaborate UPC - Ir al Inicio">
           <span>DataCollaborate</span>
           <span class="brand-upc">UPC</span>
         </a>
@@ -256,16 +256,8 @@
                 <span id="adv-doc-status-text">📄 Ningún archivo seleccionado (Haz clic o arrastra tu PDF aquí)</span>
                 <span class="text-action-btn">Examinar</span>
               </label>
-              <input type="file" id="adv-doc-file-input" accept=".pdf,.doc,.docx,.xlsx,.zip" class="sr-only" />
-              <div id="adv-doc-preview-box" style="display: none; margin-top: 0.65rem; padding: 0.6rem 0.85rem; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; align-items: center; justify-content: space-between;">
-                <div style="font-size: 0.8rem;">
-                  <strong id="adv-doc-name">archivo.pdf</strong>
-                  <span id="adv-doc-size" style="color: var(--text-muted); margin-left: 0.5rem;">0 KB</span>
-                </div>
-                <button type="button" id="adv-remove-doc-btn" class="text-action-btn" style="color: var(--color-primary);" aria-label="Eliminar documento cargado">
-                  ✕ Eliminar
-                </button>
-              </div>
+              <input type="file" id="adv-doc-file-input" accept=".pdf,.doc,.docx,.xlsx,.zip" multiple class="sr-only" />
+              <div id="adv-doc-preview-list" style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.65rem;"></div>
             </div>
 
             <!-- Zona de Arrastrar y Soltar Imagen de Apuntes con Miniatura Previa (HU-32 CA02, CA03) -->
@@ -282,21 +274,8 @@
                 <span id="adv-img-status-text">🖼️ Ninguna imagen seleccionada (Arrastra aquí tus fotos de cuaderno o haz clic)</span>
                 <span class="text-action-btn">Subir imagen</span>
               </label>
-              <input type="file" id="adv-img-file-input" accept="image/png,image/jpeg,image/webp" class="sr-only" />
-
-              <!-- Miniatura Previa con Peso y Botón Eliminar (HU-32 CA03) -->
-              <div id="adv-img-preview-box" style="display: none; margin-top: 0.75rem; padding: 0.75rem; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; align-items: center; justify-content: space-between; gap: 1rem;">
-                <div style="display: flex; align-items: center; gap: 0.75rem;">
-                  <img id="adv-img-thumbnail" src="" alt="Vista previa en miniatura del apunte cargado" style="width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color);" />
-                  <div style="font-size: 0.8rem;">
-                    <strong id="adv-img-name" style="display: block;">apuntes_pc2.jpg</strong>
-                    <span id="adv-img-size" style="color: var(--color-secondary); font-weight: 700;">1 archivo cargado</span>
-                  </div>
-                </div>
-                <button type="button" id="adv-remove-img-btn" class="bookmark-btn" aria-label="Eliminar imagen cargada" title="Eliminar imagen">
-                  <span class="material-symbols-outlined" aria-hidden="true">delete</span>
-                </button>
-              </div>
+              <input type="file" id="adv-img-file-input" accept="image/png,image/jpeg,image/webp" multiple class="sr-only" />
+              <div id="adv-img-preview-list" style="display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.75rem;"></div>
             </div>
           </section>
 
@@ -317,7 +296,7 @@
               <button type="button" class="page-btn wysiwyg-cmd-btn" data-cmd="italic" style="height: 30px; min-width: 30px;" title="Cursiva"><em>I</em></button>
               <button type="button" class="page-btn wysiwyg-cmd-btn" data-cmd="underline" style="height: 30px; min-width: 30px;" title="Subrayado"><u>U</u></button>
               <button type="button" class="page-btn wysiwyg-cmd-btn" data-cmd="formatBlock" data-val="H3" style="height: 30px; padding: 0 0.5rem;" title="Título de sección">H1</button>
-              <button type="button" class="page-btn wysiwyg-cmd-btn active" data-cmd="formatBlock" data-val="H4" style="height: 30px; padding: 0 0.5rem;" title="Subtítulo">H2</button>
+              <button type="button" class="page-btn wysiwyg-cmd-btn" data-cmd="formatBlock" data-val="H4" style="height: 30px; padding: 0 0.5rem;" title="Subtítulo">H2</button>
               <button type="button" class="page-btn wysiwyg-cmd-btn" data-cmd="insertUnorderedList" style="height: 30px; padding: 0 0.5rem;" title="Lista con viñetas">• Lista</button>
               <button type="button" class="page-btn wysiwyg-cmd-btn" data-cmd="insertOrderedList" style="height: 30px; padding: 0 0.5rem;" title="Lista numerada">1. Lista</button>
               <button type="button" id="wysiwyg-latex-btn" class="frequent-chip" style="padding: 0.25rem 0.65rem; font-size: 0.76rem; background: var(--color-primary-light); color: var(--color-primary); border-color: var(--color-primary);">
@@ -385,6 +364,6 @@
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

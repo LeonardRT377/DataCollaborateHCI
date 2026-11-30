@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mis Guardados — Biblioteca Personal DataColaborathe UPC</title>
+  <title>Mis Guardados — Biblioteca Personal DataCollaborate UPC</title>
   <!-- Tipografía Oficial: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,7 @@
         <button type="button" id="mobile-menu-btn" class="mobile-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-navigation">
           <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </button>
-        <a href="index.html" class="brand-logo" aria-label="DataColaborathe UPC - Ir al Inicio">
+        <a href="index.html" class="brand-logo" aria-label="DataCollaborate UPC - Ir al Inicio">
           <span>DataCollaborate</span>
           <span class="brand-upc">UPC</span>
         </a>
@@ -72,19 +72,24 @@
             </span>
             <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
           </button>
-          <div id="user-dropdown" class="dropdown-panel user-dropdown" role="menu">
-            <a href="perfil.html" class="user-dropdown-item" role="menuitem">
+          <div id="user-dropdown" class="dropdown-panel user-dropdown" role="menu" aria-label="Opciones de cuenta personal">
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Mi Perfil">
               <span class="material-symbols-outlined" aria-hidden="true">person</span>
               <div>Mi Perfil</div>
-            </a>
-            <a href="guardados.html" class="user-dropdown-item" role="menuitem" aria-current="page">
+            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Guardados" aria-current="page">
               <span class="material-symbols-outlined" aria-hidden="true">bookmark</span>
               <div>Guardados<small>Publicaciones guardadas</small></div>
-            </a>
-            <a href="historial.html" class="user-dropdown-item" role="menuitem">
+            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Historial">
               <span class="material-symbols-outlined" aria-hidden="true">history</span>
               <div>Historial<small>Vistos recientemente</small></div>
-            </a>
+            </button>
+            <div class="user-dropdown-divider" role="separator"></div>
+            <button type="button" class="user-dropdown-item logout" role="menuitem" data-menu-action="Cerrar sesión">
+              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+              <div>Cerrar sesión</div>
+            </button>
           </div>
         </div>
       </div>
@@ -164,7 +169,7 @@
             <span>📂 MIS COLECCIONES</span>
           </div>
           <div id="saved-collections-list" class="area-pills" role="group" aria-label="Seleccionar colección de estudio">
-            <!-- Renderizado dinámico mediante DataColaboratheStore -->
+            <!-- Renderizado dinámico mediante DataCollaborateStore -->
           </div>
         </div>
 
@@ -175,20 +180,28 @@
           <div class="checkbox-list">
             <label class="checkbox-label">
               <span><input type="checkbox" class="saved-course-cb" value="CC204" checked /> Algoritmos y Estructuras</span>
-              <span class="facet-count">14</span>
+              <span class="facet-count">0</span>
             </label>
             <label class="checkbox-label">
               <span><input type="checkbox" class="saved-course-cb" value="CC302" checked /> Bases de Datos Avanzadas</span>
-              <span class="facet-count">9</span>
+              <span class="facet-count">0</span>
             </label>
             <label class="checkbox-label">
               <span><input type="checkbox" class="saved-course-cb" value="CC215" checked /> Sistemas Operativos</span>
-              <span class="facet-count">6</span>
+              <span class="facet-count">0</span>
             </label>
             <label class="checkbox-label">
-              <span><input type="checkbox" class="saved-course-cb" value="MA263" checked /> Cálculo II / Multivariable</span>
-              <span class="facet-count">5</span>
+              <span><input type="checkbox" class="saved-course-cb" value="MA205" checked /> Estadística Aplicada I</span>
+              <span class="facet-count">0</span>
             </label>
+          </div>
+        </div>
+          <div class="filter-group">
+          <div class="filter-group-header">
+            <span>🔖 CURSOS GUARDADOS</span>
+          </div>
+          <div id="saved-courses-list" class="area-pills" aria-live="polite">
+            <!-- Renderizado dinámico desde main.js -->
           </div>
         </div>
       </aside>
@@ -207,9 +220,8 @@
 
         <!-- Contenedor de Recursos Guardados (Cuadrícula 2 columnas o Lista) -->
         <div id="saved-items-container" class="catalog-courses-container grid-view" style="grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));" aria-live="polite">
-          <!-- Renderizado dinámico mediante DataColaboratheStore -->
+          <!-- Renderizado dinámico mediante DataCollaborateStore -->
         </div>
-
       </div>
     </div>
   </main>
@@ -272,6 +284,6 @@
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

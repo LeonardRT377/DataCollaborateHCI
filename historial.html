@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Historial de Visualización — DataColaborathe UPC</title>
+  <title>Historial de Visualización — DataCollaborate UPC</title>
   <!-- Tipografía Oficial: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,7 @@
         <button type="button" id="mobile-menu-btn" class="mobile-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-navigation">
           <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </button>
-        <a href="index.html" class="brand-logo" aria-label="DataColaborathe UPC - Ir al Inicio">
+        <a href="index.html" class="brand-logo" aria-label="DataCollaborate UPC - Ir al Inicio">
           <span>DataCollaborate</span>
           <span class="brand-upc">UPC</span>
         </a>
@@ -72,19 +72,24 @@
             </span>
             <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
           </button>
-          <div id="user-dropdown" class="dropdown-panel user-dropdown" role="menu">
-            <a href="perfil.html" class="user-dropdown-item" role="menuitem">
+          <div id="user-dropdown" class="dropdown-panel user-dropdown" role="menu" aria-label="Opciones de cuenta personal">
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Mi Perfil">
               <span class="material-symbols-outlined" aria-hidden="true">person</span>
               <div>Mi Perfil</div>
-            </a>
-            <a href="guardados.html" class="user-dropdown-item" role="menuitem">
+            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Guardados">
               <span class="material-symbols-outlined" aria-hidden="true">bookmark</span>
               <div>Guardados<small>Publicaciones guardadas</small></div>
-            </a>
-            <a href="historial.html" class="user-dropdown-item" role="menuitem" aria-current="page">
+            </button>
+            <button type="button" class="user-dropdown-item" role="menuitem" data-menu-action="Historial">
               <span class="material-symbols-outlined" aria-hidden="true">history</span>
               <div>Historial<small>Vistos recientemente</small></div>
-            </a>
+            </button>
+            <div class="user-dropdown-divider" role="separator"></div>
+            <button type="button" class="user-dropdown-item logout" role="menuitem" data-menu-action="Cerrar sesión">
+              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+              <div>Cerrar sesión</div>
+            </button>
           </div>
         </div>
       </div>
@@ -269,6 +274,6 @@
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

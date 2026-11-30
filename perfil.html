@@ -122,9 +122,9 @@
       </div>
 
       <!-- Información Principal del Estudiante -->
-      <div style="padding: 0 1.75rem 1.5rem; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; margin-top: -42px;">
-        <div style="display: flex; align-items: flex-end; gap: 1.25rem; flex-wrap: wrap;">
-          <div style="position: relative;">
+      <div class="profile-header-body" style="padding: 1rem 1.75rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem;">
+        <div class="profile-identity-row" style="display: flex; align-items: flex-start; gap: 1.25rem; flex-wrap: wrap;">
+          <div style="position: relative; margin-top: -56px; z-index: 2; flex-shrink: 0;">
             <span
               id="profile-main-avatar"
               class="user-avatar"
@@ -142,7 +142,7 @@
             </span>
           </div>
 
-          <div style="padding-top: 0.5rem;">
+          <div>
             <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.25rem;">
               <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main);">Valeria C.</h1>
               <span style="font-size: 0.88rem; color: var(--text-muted);">@valeria.upc</span>
@@ -201,7 +201,7 @@
             <span id="rank-points-remaining">Faltan 110 pts</span>
           </div>
 
-          <!-- Lista dinámica de los 5 rangos (renderizada por DataColaboratheStore) -->
+          <!-- Lista dinámica de los 5 rangos (renderizada por DataCollaborateStore) -->
           <ul id="rank-ladder-list" style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.82rem;" aria-live="polite">
             <!-- Renderizado dinámico desde main.js -->
           </ul>
@@ -262,7 +262,7 @@
 
           <!-- Cuadrícula de los 5 Marcos de Avatar (Equipar / Equipado / Bloqueado por Rango) -->
           <div id="wardrobe-frames-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem;" aria-live="polite">
-            <!-- Renderizado dinámico mediante DataColaboratheStore en main.js -->
+            <!-- Renderizado dinámico mediante DataCollaborateStore en main.js -->
           </div>
         </section>
 
@@ -347,6 +347,6 @@
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
