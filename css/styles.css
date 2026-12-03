@@ -1,10 +1,10 @@
 /* ==========================================================================
    DATACOLABORATHE UPC - HOJA DE ESTILOS GLOBAL (CSS3 NATIVO)
-   Guía de Estilos Oficial: Paleta Burgundy/Emerald + Plus Jakarta Sans
+    Paleta Burgundy/Emerald + Plus Jakarta Sans
    ========================================================================== */
 
 :root {
-  /* Paleta de Colores Oficial (Sección 4.1.1) */
+  /* Paleta de Colores  */
   --color-primary: #8B1E2D;          /* Burgundy - Identidad y CTAs */
   --color-primary-dark: #6B0119;     /* Black Cherry - Estados Hover/Active */
   --color-primary-light: #FDF2F4;    /* Fondo suave para elementos activos */
@@ -12,7 +12,7 @@
   --color-secondary-light: #97F5CC;  /* Aquamarine - Fondos de badges de éxito */
   --color-secondary-surface: #E6F8F1;
   
-  /* Superficies y Textos (Alto Contraste WCAG) */
+  /* Superficies y Textos */
   --bg-page: #FBF8FF;                /* Ghost White - Fondo principal */
   --bg-surface: #FFFFFF;             /* White - Tarjetas y modales */
   --bg-muted: #F4F1F8;               /* Superficie grisácea para inputs/chips */
@@ -25,7 +25,7 @@
   /* Tipografía (Sección 4.1.2) */
   --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Bordes y Sombras (Sección 4.1.4) */
+  /* Bordes y Sombras  */
   --radius-sm: 8px;
   --radius-md: 12px;                 /* Estándar para Cards */
   --radius-lg: 16px;                 /* Estándar para Barra de Búsqueda */
@@ -37,7 +37,7 @@
 }
 
 /* ==========================================================================
-   RESETEO Y ACCESIBILIDAD BASE (WCAG 2.1)
+   RESETEO Y ACCESIBILIDAD BASE 
    ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
